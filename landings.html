@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marchal Coach & Co.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0F1B2D;
+      --navy2: #16253A;
+      --orange: #F97316;
+      --orange-dark: #EA6C0A;
+      --white: #ffffff;
+      --gray-300: #D1D5DB;
+      --gray-400: #9CA3AF;
+      --gray-700: #374151;
+      --gray-100: #F3F4F6;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      min-height: 100vh;
+    }
+
+    /* NAV */
+    nav {
+      background: var(--navy);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--orange);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Sora', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      color: white;
+    }
+
+    .logo-text {
+      font-family: 'Sora', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 1.3;
+    }
+
+    .logo-text span {
+      display: block;
+      font-weight: 400;
+      font-size: 12px;
+      color: var(--gray-400);
+      letter-spacing: 0.05em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--gray-300);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: white; }
+
+    .btn-nav {
+      background: var(--orange);
+      color: white !important;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600 !important;
+      text-transform: uppercase !important;
+      transition: background 0.2s !important;
+    }
+
+    .btn-nav:hover { background: var(--orange-dark) !important; }
+
+    /* HERO */
+    .hero {
+      padding: 80px 5% 80px;
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .hero-tag {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.12;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 em {
+      color: var(--orange);
+      font-style: normal;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--gray-300);
+      line-height: 1.7;
+      margin-bottom: 36px;
+    }
+
+    .hero-sub strong {
+      color: var(--orange);
+      font-weight: 600;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: white;
+      border: none;
+      padding: 16px 32px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover { background: var(--orange-dark); transform: translateY(-1px); }
+
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 16px 32px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .btn-secondary:hover { border-color: rgba(255,255,255,0.5); }
+
+    .confidential {
+      font-size: 12px;
+      color: var(--gray-400);
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .confidential::before {
+      content: "🔒";
+      font-size: 11px;
+    }
+
+    /* PAIN CARD */
+    .pain-card {
+      background: var(--navy2);
+      border-radius: 24px;
+      padding: 40px;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 32px 80px rgba(0,0,0,0.4);
+    }
+
+    .pain-card h3 {
+      font-family: 'Sora', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 28px;
+    }
+
+    .pain-item {
+      border-left: 3px solid var(--orange);
+      padding: 14px 0 14px 20px;
+      font-size: 1rem;
+      color: var(--gray-300);
+      line-height: 1.5;
+      margin-bottom: 8px;
+    }
+
+    .pain-item:last-child { margin-bottom: 0; }
+
+    /* SECTION 2 — WHITE */
+    .section-white {
+      background: white;
+      color: var(--navy);
+      padding: 96px 5%;
+    }
+
+    .section-white-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-label::after {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 2px;
+      background: var(--orange);
+    }
+
+    .section-white h2 {
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 20px;
+      line-height: 1.15;
+    }
+
+    .section-white h2 em {
+      color: var(--orange);
+      font-style: normal;
+    }
+
+    .section-white p {
+      font-size: 1.1rem;
+      color: var(--gray-700);
+      line-height: 1.75;
+      max-width: 700px;
+      margin-bottom: 12px;
+    }
+
+    .section-white .orange-link {
+      color: var(--orange);
+      font-weight: 600;
+      font-size: 1rem;
+      margin-top: 4px;
+      display: block;
+    }
+
+    .two-col-white {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+      margin-top: 0;
+    }
+
+    /* RECOGNIZE */
+    .recognize {
+      background: var(--navy);
+      padding: 80px 5%;
+    }
+
+    .recognize-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .recognize h2 {
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .recognize-divider {
+      width: 48px;
+      height: 3px;
+      background: var(--orange);
+      margin: 16px auto 48px;
+      border-radius: 2px;
+    }
+
+    .recognize-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .recognize-item {
+      background: var(--navy2);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-align: center;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .recognize-item:hover {
+      border-color: rgba(249,115,22,0.4);
+      transform: translateY(-3px);
+    }
+
+    .recognize-icon {
+      font-size: 28px;
+      margin-bottom: 14px;
+    }
+
+    .recognize-item p {
+      font-size: 0.9rem;
+      color: var(--gray-300);
+      line-height: 1.6;
+    }
+
+    .recognize-item p strong { color: white; }
+    .recognize-item p em { color: var(--orange); font-style: normal; }
+
+    /* BLOCKERS GRID */
+    .blockers-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 36px;
+    }
+
+    .blocker-card {
+      background: var(--gray-100);
+      border-radius: 14px;
+      padding: 20px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    /* SECTION 3 — WHAT I HELP */
+    .section-help {
+      background: var(--navy);
+      padding: 96px 5%;
+    }
+
+    .section-help-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .section-help h2 {
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 800;
+      margin-bottom: 24px;
+      line-height: 1.15;
+    }
+
+    .section-help p {
+      font-size: 1rem;
+      color: var(--gray-300);
+      line-height: 1.8;
+    }
+
+    .help-items {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .help-item {
+      background: var(--navy2);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px 16px;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--gray-300);
+      line-height: 1.5;
+      transition: border-color 0.2s;
+    }
+
+    .help-item:hover { border-color: rgba(249,115,22,0.35); }
+
+    .help-item .icon { font-size: 22px; margin-bottom: 10px; }
+
+    .help-item em { color: var(--orange); font-style: normal; font-weight: 600; }
+
+    /* QUOTE BAND */
+    .quote-band {
+      background: var(--orange);
+      color: var(--navy);
+      padding: 80px 5%;
+    }
+
+    .quote-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .quote-left h3 {
+      font-family: 'Sora', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .quote-left p {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: rgba(15,27,45,0.85);
+    }
+
+    .quote-left p strong { color: var(--navy); }
+
+    .quote-left .highlight { color: var(--navy); font-weight: 700; font-style: normal; }
+
+    .quote-right {
+      background: var(--navy);
+      border-radius: 20px;
+      padding: 36px;
+      color: white;
+    }
+
+    .quote-right blockquote {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 28px;
+      color: white;
+    }
+
+    .quote-right blockquote::before {
+      content: '"';
+      color: var(--orange);
+      font-size: 3rem;
+      line-height: 0;
+      vertical-align: -0.5em;
+      margin-right: 4px;
+    }
+
+    .steps {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .step {
+      text-align: center;
+    }
+
+    .step .step-icon { font-size: 26px; margin-bottom: 6px; }
+    .step .step-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--orange);
+    }
+
+    .step-arrow { color: var(--orange); font-size: 20px; }
+
+    /* CTA FINAL */
+    .cta-section {
+      background: var(--navy2);
+      padding: 96px 5%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      max-width: 100%;
+    }
+
+    .cta-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .cta-left h2 {
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .cta-left h2 em {
+      color: var(--orange);
+      font-style: normal;
+    }
+
+    .cta-left p {
+      font-size: 1rem;
+      color: var(--gray-300);
+      line-height: 1.75;
+    }
+
+    .cta-right {
+      background: var(--navy);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 40px;
+      text-align: center;
+    }
+
+    .cta-right p {
+      color: var(--gray-400);
+      font-size: 0.9rem;
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .cta-right p::before { content: "🔒"; font-size: 11px; }
+
+    /* FOOTER */
+    footer {
+      background: var(--navy);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 32px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: var(--gray-400);
+    }
+
+    .footer-desc {
+      font-size: 12px;
+      color: var(--gray-400);
+      max-width: 280px;
+    }
+
+    .footer-desc em {
+      color: var(--orange);
+      font-style: normal;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { display: flex; }
+      .nav-links { display: none; }
+      .hero, .section-help-inner, .two-col-white, .quote-inner, .cta-inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .help-items { grid-template-columns: repeat(2, 1fr); }
+      .recognize-grid { grid-template-columns: repeat(2, 1fr); }
+      .blockers-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-icon">M</div>
+    <div class="logo-text">
+      MARCHAL
+      <span>Coach &amp; Co.</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#">Pour qui ?</a></li>
+    <li><a href="#">Comment ça marche ?</a></li>
+    <li><a href="#">Ce que vous gagnez</a></li>
+    <li><a href="#">Qui suis-je ?</a></li>
+    <li><a href="#" class="btn-nav">Prendre RDV</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <p class="hero-tag">Salarié(e) et bloqué(e) dans votre évolution ?</p>
+    <h1>Vous sentez que vous <em>valez plus</em> que le poste que vous occupez aujourd'hui&nbsp;?</h1>
+    <p class="hero-sub">
+      Compétent, impliqué, fiable… et pourtant vous stagnez.<br />
+      Le problème n'est peut-être pas celui que vous croyez.<br />
+      <strong>Faisons le point. Et avançons.</strong>
+    </p>
+    <div class="btn-group">
+      <button class="btn-primary">Réserver un appel exploratoire</button>
+      <button class="btn-secondary">En savoir plus</button>
+    </div>
+    <p class="confidential">Échange confidentiel — sans engagement</p>
+  </div>
+
+  <div class="pain-card">
+    <h3>Vous reconnaissez-vous ?</h3>
+    <div class="pain-item">Vous travaillez beaucoup. Mais vous n'avancez plus.</div>
+    <div class="pain-item">Vous doutez plus que vous n'avancez.</div>
+    <div class="pain-item">Vous avez l'impression d'être sous-estimé(e).</div>
+    <div class="pain-item">Vous tournez mentalement en rond.</div>
+    <div class="pain-item">Vous savez que vous valez plus. Mais quelque chose vous bloque.</div>
+  </div>
+</section>
+
+<!-- RECOGNIZE -->
+<section class="recognize">
+  <div class="recognize-inner">
+    <h2>Vous reconnaissez-vous ?</h2>
+    <div class="recognize-divider"></div>
+    <div class="recognize-grid">
+      <div class="recognize-item">
+        <div class="recognize-icon">🧠</div>
+        <p>Vous travaillez <strong>beaucoup.</strong> Mais vous <em>n'avancez plus.</em></p>
+      </div>
+      <div class="recognize-item">
+        <div class="recognize-icon">👁️</div>
+        <p>Vous avez l'impression d'être <em>sous-estimé(e),</em> voire invisible.</p>
+      </div>
+      <div class="recognize-item">
+        <div class="recognize-icon">🔒</div>
+        <p>Vous <em>doutez.</em> Vous vous adaptez. Vous attendez le bon moment.</p>
+      </div>
+      <div class="recognize-item">
+        <div class="recognize-icon">👥</div>
+        <p>Vous voyez des personnes moins compétentes <em>avancer plus vite.</em></p>
+      </div>
+      <div class="recognize-item">
+        <div class="recognize-icon">🔋</div>
+        <p>Vous êtes <em>fatigué(e)</em> mentalement et vous tournez en rond.</p>
+      </div>
+      <div class="recognize-item">
+        <div class="recognize-icon">❓</div>
+        <p>Vous savez que vous valez plus. Mais quelque chose <em>vous bloque.</em></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2 — PROBLEM -->
+<section class="section-white">
+  <div class="section-white-inner">
+    <div class="two-col-white">
+      <div style="display:flex;align-items:center;min-height:260px;background:#1a1a2e;border-radius:20px;overflow:hidden;">
+        <!-- Image placeholder stylisée -->
+        <div style="width:100%;height:260px;background:linear-gradient(135deg,#0F1B2D 60%,#16253A 100%);display:flex;align-items:center;justify-content:center;border-radius:20px;">
+          <span style="font-size:5rem;opacity:0.3;">💡</span>
+        </div>
+      </div>
+      <div>
+        <h2>Et si le vrai problème n'était pas <em>vos compétences</em>&nbsp;?</h2>
+        <p>L'évolution professionnelle ne dépend pas que de ce que vous savez faire.</p>
+        <p>Elle dépend aussi de votre posture, de votre communication, de votre capacité à décider, à vous rendre visible, à prendre votre place et à gérer les relations.</p>
+        <em class="orange-link">Ça, ça se travaille.</em>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3 — WHAT I HELP -->
+<section class="section-help">
+  <div class="section-help-inner">
+    <div>
+      <p class="hero-tag">Ce que je vous aide à faire</p>
+      <h2>Arrêter de tourner en rond.</h2>
+      <p>
+        Mon travail n'est pas de vous transformer en quelqu'un d'autre.<br /><br />
+        Mon travail, c'est de vous aider à voir plus clair.
+        À comprendre ce qui vous freine vraiment.
+        Et à avancer avec plus de confiance, de stabilité et de lucidité.
+      </p>
+    </div>
+    <div class="help-items">
+      <div class="help-item">
+        <div class="icon">🎯</div>
+        Comprendre ce qui <em>vous bloque vraiment.</em>
+      </div>
+      <div class="help-item">
+        <div class="icon">🗺️</div>
+        Clarifier ce que vous <em>voulez vraiment.</em>
+      </div>
+      <div class="help-item">
+        <div class="icon">🔄</div>
+        Arrêter de tourner <em>en rond</em> mentalement.
+      </div>
+      <div class="help-item">
+        <div class="icon">🌟</div>
+        Prendre <em>confiance</em> sans jouer un rôle.
+      </div>
+      <div class="help-item">
+        <div class="icon">💬</div>
+        Mieux <em>communiquer</em> avec impact.
+      </div>
+      <div class="help-item">
+        <div class="icon">🤝</div>
+        Mieux gérer certaines <em>relations</em> professionnelles.
+      </div>
+      <div class="help-item">
+        <div class="icon">🚫</div>
+        Sortir du <em>doute</em> permanent.
+      </div>
+      <div class="help-item">
+        <div class="icon">📈</div>
+        Être <em>identifié, entendu, crédible, utile, visible.</em>
+      </div>
+      <div class="help-item">
+        <div class="icon">🧭</div>
+        Avancer avec plus de <em>clarté et de stabilité.</em>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE BAND -->
+<section class="quote-band">
+  <div class="quote-inner" style="max-width:1100px;margin:0 auto;">
+    <div class="quote-left">
+      <h3>Ma promesse</h3>
+      <p>
+        Pas de recettes toutes faites.<br />
+        Pas de motivation à court terme.<br />
+        <strong>Du concret. Du vrai. Du durable.</strong>
+      </p>
+      <br />
+      <p>
+        On travaille sur vos situations réelles, vos blocages réels et vos comportements réels.
+        Pour que vous puissiez évoluer intelligemment, sans vous trahir.
+      </p>
+    </div>
+    <div class="quote-right">
+      <blockquote>Je ne donne pas le poisson. J'apprends à pêcher.</blockquote>
+      <div class="steps">
+        <div class="step">
+          <div class="step-icon">🧠</div>
+          <div class="step-label">Comprendre</div>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-icon">🎯</div>
+          <div class="step-label">Décider</div>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-icon">🏔️</div>
+          <div class="step-label">Avancer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section style="background:var(--navy2);padding:96px 5%;">
+  <div class="cta-inner" style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;">
+    <div class="cta-left">
+      <p style="font-size:12px;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:var(--orange);margin-bottom:12px;">Prêt(e) à sortir du blocage ?</p>
+      <h2 style="font-family:'Sora',sans-serif;font-size:clamp(1.6rem,2.8vw,2.4rem);font-weight:800;line-height:1.2;margin-bottom:20px;color:white;">
+        Vous sentez qu'il y a un décalage entre <em style="color:var(--orange);font-style:normal;">ce que vous valez</em> et la place que vous occupez aujourd'hui&nbsp;?
+      </h2>
+      <p style="font-size:1rem;color:var(--gray-300);line-height:1.75;">
+        On fait le point ensemble lors d'un appel exploratoire.<br />
+        Confidentiel. Sans engagement.<br />
+        Juste une vraie discussion pour y voir clair.
+      </p>
+    </div>
+    <div class="cta-right">
+      <button class="btn-primary" style="width:100%;font-size:1rem;padding:18px 24px;">
+        Réserver mon appel exploratoire
+      </button>
+      <p>Échange confidentiel — sans engagement</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">
+    <div class="logo-icon">M</div>
+    <div class="logo-text">
+      MARCHAL
+      <span>Coach &amp; Co.</span>
+    </div>
+  </div>
+  <p class="footer-desc">Coaching pour dirigeants, managers, entrepreneurs… <em>et maintenant pour vous.</em></p>
+  <p class="footer-copy">© MARCHAL COACH &amp; CO. Tous droits réservés.</p>
+</footer>
+
+</body>
+</html>
